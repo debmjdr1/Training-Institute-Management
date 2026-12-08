@@ -1,0 +1,22 @@
+package com.institute.dto;
+
+import com.institute.entity.Course;
+
+import java.math.BigDecimal;
+
+public record CourseResponse(
+        Long courseId,
+        String courseCode,
+        String title,
+        String category,
+        Integer durationHours,
+        BigDecimal fee,
+        String description,
+        Boolean active
+) {
+    public static CourseResponse from(Course c) {
+        return new CourseResponse(
+                c.getCourseId(), c.getCourseCode(), c.getTitle(), c.getCategory(),
+                c.getDurationHours(), c.getFee(), c.getDescription(), c.getActive());
+    }
+}

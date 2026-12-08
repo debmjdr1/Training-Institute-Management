@@ -1,0 +1,238 @@
+{
+  "info": {
+    "name": "Training Institute API",
+    "description": "CRUD and workflow endpoints for the Training Institute Course and Batch Management System. Set the collection variable baseUrl (default http://localhost:8080/api).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" }
+  ],
+  "item": [
+    {
+      "name": "Courses",
+      "item": [
+        {
+          "name": "List courses",
+          "request": { "method": "GET", "url": "{{baseUrl}}/courses" }
+        },
+        {
+          "name": "List courses (search)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/courses?search=java" }
+        },
+        {
+          "name": "Get course by id",
+          "request": { "method": "GET", "url": "{{baseUrl}}/courses/1" }
+        },
+        {
+          "name": "Create course",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/courses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseCode\": \"CRS-NODE\",\n  \"title\": \"Node.js Backend\",\n  \"category\": \"Programming\",\n  \"durationHours\": 50,\n  \"fee\": 15000.00,\n  \"description\": \"Express and REST APIs\",\n  \"active\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Create course (invalid - expect 400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/courses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseCode\": \"\",\n  \"title\": \"\",\n  \"durationHours\": 0,\n  \"fee\": -5\n}"
+            }
+          }
+        },
+        {
+          "name": "Update course",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/courses/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseCode\": \"CRS-JAVA\",\n  \"title\": \"Full Stack Java (Updated)\",\n  \"category\": \"Programming\",\n  \"durationHours\": 130,\n  \"fee\": 26000.00,\n  \"description\": \"Spring Boot and Angular\",\n  \"active\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Deactivate course",
+          "request": { "method": "PATCH", "url": "{{baseUrl}}/courses/1/deactivate" }
+        },
+        {
+          "name": "Delete course",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/courses/5" }
+        }
+      ]
+    },
+    {
+      "name": "Trainers",
+      "item": [
+        { "name": "List trainers", "request": { "method": "GET", "url": "{{baseUrl}}/trainers" } },
+        { "name": "Get trainer by id", "request": { "method": "GET", "url": "{{baseUrl}}/trainers/1" } },
+        {
+          "name": "Create trainer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/trainers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"trainerCode\": \"TRN-010\",\n  \"fullName\": \"New Trainer\",\n  \"email\": \"new.trainer@institute.test\",\n  \"phone\": \"9800000010\",\n  \"expertise\": \"Spring, Microservices\",\n  \"active\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Update trainer",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/trainers/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"trainerCode\": \"TRN-001\",\n  \"fullName\": \"Anita Rao\",\n  \"email\": \"anita.rao@institute.test\",\n  \"phone\": \"9800000001\",\n  \"expertise\": \"Java, Spring Boot, Angular\",\n  \"active\": true\n}"
+            }
+          }
+        },
+        { "name": "Deactivate trainer", "request": { "method": "PATCH", "url": "{{baseUrl}}/trainers/1/deactivate" } },
+        { "name": "Delete trainer", "request": { "method": "DELETE", "url": "{{baseUrl}}/trainers/4" } }
+      ]
+    },
+    {
+      "name": "Students",
+      "item": [
+        { "name": "List students", "request": { "method": "GET", "url": "{{baseUrl}}/students" } },
+        { "name": "Get student by id", "request": { "method": "GET", "url": "{{baseUrl}}/students/1" } },
+        {
+          "name": "Create student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/students",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentCode\": \"STU-010\",\n  \"fullName\": \"New Student\",\n  \"email\": \"new.student@mail.test\",\n  \"phone\": \"9811111110\",\n  \"qualification\": \"B.Tech\",\n  \"registrationDate\": \"2026-12-01\",\n  \"status\": \"ACTIVE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update student",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/students/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentCode\": \"STU-001\",\n  \"fullName\": \"Rahul Verma\",\n  \"email\": \"rahul.verma@mail.test\",\n  \"phone\": \"9811111101\",\n  \"qualification\": \"M.Tech\",\n  \"registrationDate\": \"2026-01-10\",\n  \"status\": \"ACTIVE\"\n}"
+            }
+          }
+        },
+        { "name": "Deactivate student", "request": { "method": "PATCH", "url": "{{baseUrl}}/students/1/deactivate" } },
+        { "name": "Delete student", "request": { "method": "DELETE", "url": "{{baseUrl}}/students/6" } }
+      ]
+    },
+    {
+      "name": "Batches",
+      "item": [
+        { "name": "List batches", "request": { "method": "GET", "url": "{{baseUrl}}/batches" } },
+        { "name": "Get batch by id", "request": { "method": "GET", "url": "{{baseUrl}}/batches/1" } },
+        {
+          "name": "Create batch",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/batches",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batchCode\": \"BAT-JAVA-02\",\n  \"courseId\": 1,\n  \"trainerId\": 1,\n  \"startDate\": \"2027-01-05\",\n  \"endDate\": \"2027-04-05\",\n  \"mode\": \"OFFLINE\",\n  \"capacity\": 25,\n  \"status\": \"PLANNED\",\n  \"venueAddress\": \"Indiranagar, Bengaluru, Karnataka 560038\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update batch",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/batches/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batchCode\": \"BAT-JAVA-01\",\n  \"courseId\": 1,\n  \"trainerId\": 2,\n  \"startDate\": \"2026-12-16\",\n  \"endDate\": \"2027-03-16\",\n  \"mode\": \"HYBRID\",\n  \"capacity\": 3,\n  \"status\": \"RUNNING\",\n  \"venueAddress\": \"MG Road, Bengaluru, Karnataka 560001\"\n}"
+            }
+          }
+        },
+        { "name": "Batch roster", "request": { "method": "GET", "url": "{{baseUrl}}/batches/1/roster" } },
+        { "name": "Batch summary", "request": { "method": "GET", "url": "{{baseUrl}}/batches/1/summary" } },
+        { "name": "Cancel batch", "request": { "method": "PATCH", "url": "{{baseUrl}}/batches/1/cancel" } },
+        { "name": "Delete batch", "request": { "method": "DELETE", "url": "{{baseUrl}}/batches/2" } }
+      ]
+    },
+    {
+      "name": "Enrolments",
+      "item": [
+        { "name": "List enrolments", "request": { "method": "GET", "url": "{{baseUrl}}/enrolments" } },
+        { "name": "Get enrolment by id", "request": { "method": "GET", "url": "{{baseUrl}}/enrolments/1" } },
+        {
+          "name": "Enrol student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/enrolments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 4,\n  \"batchId\": 2,\n  \"waitlistIfFull\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "Enrol into full batch (expect 409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/enrolments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 5,\n  \"batchId\": 1,\n  \"waitlistIfFull\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "Enrol into full batch as waitlist",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/enrolments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 5,\n  \"batchId\": 1,\n  \"waitlistIfFull\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Update attendance",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/enrolments/1/attendance",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"attendancePercentage\": 88.5,\n  \"remarks\": \"Good progress\"\n}"
+            }
+          }
+        },
+        { "name": "Withdraw enrolment", "request": { "method": "PATCH", "url": "{{baseUrl}}/enrolments/1/withdraw" } },
+        { "name": "Complete enrolment", "request": { "method": "PATCH", "url": "{{baseUrl}}/enrolments/2/complete" } },
+        { "name": "Delete enrolment", "request": { "method": "DELETE", "url": "{{baseUrl}}/enrolments/6" } }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        { "name": "Dashboard summary", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard" } }
+      ]
+    }
+  ]
+}

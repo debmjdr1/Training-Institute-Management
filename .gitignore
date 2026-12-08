@@ -1,0 +1,24 @@
+# Build output
+**/target/
+**/dist/
+**/out-tsc/
+
+# Dependencies
+**/node_modules/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Secrets / local env — never commit real credentials
+*.env
+.env
+application-local.properties
